@@ -1,0 +1,30 @@
+== Действие ==
+Работает с CVS
+
+== Атрибуты ==
+* hideoutput &mdash; подавлять стандартный вывод
+* command &mdash; команда CVS. По умолчанию &mdash; '''checkout'''
+* compression &mdash; использовать сжатие сетевого трафика. Ключ '''-z'''
+* compressionlevel &mdash; уровень сжатия сетевого трафика. По умолчанию - 3. Ключ '''-z'''
+* cvsroot &mdash; CVSROOT. Ключ '''-d'''
+* cvsrsh &mdash; устанавливает переменную окружения CVS_RSH - протокол логона
+* dest &mdash; текущая папка для операции
+* package &mdash; путь в репозитории
+* tag &mdash; номер ревизии. Ключ '''-r'''
+* date &mdash; Ключ '''-D'''
+* quiet &mdash; выдавать только некоторые сообщения. Ключ '''-q'''
+* noexec &mdash; выполнить команду, но не менять ничего на диске. Тестовый прогон. Ключ '''-n'''
+* output &mdash; имя файла, в который писать вывод команды
+* failonerror &mdash; признак прекращения дальнейшего выполнения при коде завершения не равном 0
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <cvs dest="cvs_test">
+        <cvsroot value=":sspi::username@cvs_server:/cvs_repo" />
+        <package value="projectname" />
+    </cvs>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

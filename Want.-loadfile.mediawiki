@@ -1,0 +1,99 @@
+== Действие ==
+Загружает файл. "Пропускает" его текст через цепочку фильтров (выход каждого фильтра подаётся на вход следующего). Получившийся результат заносится в значение свойства.
+
+== Атрибуты ==
+* srcfile &mdash; имя файла
+* property &mdash; имя свойства
+* failonerror &mdash; признак остановки выполнения при ошибке загрузки файла
+
+== Теги ==
+
+=== filterchain ===
+Атрибутов не содержит.
+
+Содержит дочерние теги:
+
+==== headfilter ====
+Оставляет первые '''lines''' строк входного текста
+
+===== Атрибуты =====
+* lines &mdash; количество строк
+
+==== tailfilter ====
+Оставляет последние '''lines''' строк входного текста
+
+===== Атрибуты =====
+* lines &mdash; количество строк
+
+==== linecontains ====
+Оставляет строки, содержащие строку '''contains'''
+
+===== Атрибуты/теги =====
+* contains &mdash; строка
+
+==== linecontainsregexp ====
+Оставляет строки, соответствующие регулярному выражению '''regexp'''
+
+===== Атрибуты/теги =====
+* regexp &mdash; регулярное выражение
+
+==== prefixlines ====
+Добавляет '''prefix''' каждой входной строке
+
+===== Атрибуты =====
+* prefix &mdash; префикс строки
+
+==== striplinebreaks ====
+Удаляет символы '''linebreaks''' из входного текста
+
+===== Атрибуты =====
+* linebreaks &mdash; удаляемые символы. По умолчанию &mdash; CRLF
+
+==== striplinecomments ====
+Удаляет строки, которые начинаются с '''comment'''
+
+===== Атрибуты/теги =====
+* comment &mdash; строка
+
+==== tabstospaces ====
+Заменяет во входном тексте символ табуляции на '''tablength'''  пробелов
+
+===== Атрибуты =====
+* tablength &mdash; количество пробелов для замены символа табуляции
+
+==== replacetokens ====
+Заменяет элементы текста на '''value'''
+
+===== Атрибуты =====
+* token &mdash; элемент
+* value &mdash; значение для замены
+* begintoken &mdash; начало элемента
+* endtoken &mdash; конец элемента
+
+===== Теги =====
+* token
+: Атрибуты:
+:* name &mdash; элемент
+:* value &mdash; значение для замены
+
+==== expandproperties ====
+Вычисляет значения в тексте, как если бы это был скрипт [[Want]]
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <loadfile srcfile="readme.txt" property="loaded.file">
+        <filterchain>
+            <linecontains contains="rem">
+                <contains value="str" />
+            </linecontains>
+            <striplinecomments comment=" " />
+            <prefixlines prefix="..." />
+            <expandproperties />
+        </filterchain>
+    </loadfile>
+    <echo message="${loaded.file}" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

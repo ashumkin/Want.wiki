@@ -1,0 +1,44 @@
+Тег существует только в версии ОТР
+
+== Действие ==
+Получает из SVN файлы, изменившиеся между ветками
+
+== Атрибуты ==
+* quiet,
+* output,
+* failonerror &mdash; см. соответствующие атрибуты [[Want. exec|exec]]
+
+* filesonly &mdash; признак получения только файлов. Тип '''boolean'''
+* folders &mdash; regexp для фильтрации (как правило, папок)
+* include &mdash; список через точку с запятой файлов, которые принудительно выгружать, даже если они не изменились
+* inc-info &mdash; признак получения информации об объектах SVN не за один запрос, а для каждого свой. Тип '''boolean'''
+* last &mdash; см. '''last''' [[Want. svnlastrevision]]
+* names &mdash; regexp для фильтрации (как правило, файлов)
+<!--
+* releases &mdash; 
+* releases_re &mdash; 
+* releases_prefix &mdash; -->
+* dest &mdash; путь, в который выгружать файлы
+* repo &mdash; путь проекта в SVN
+* tags &mdash; путь к ветке меток
+* trunk &mdash; путь к ветке текущей разработки
+: Для '''tags''' и '''trunk''' действуют те же правила, что и для '''tags''' и '''trunk''' задачи [[Want. svn]]
+
+== Пример ==
+<source lang="xml">
+<target name="svn">
+    <svnauth user="svnuser" password="svnpassword" />
+
+    <svndiff>
+        <repo value="http://svnserver/svn/Путь/" />
+        <trunk value="/trunk" />
+        <tags value="/tags" />
+        <last value="0" />
+        <dest value="Path" />
+        <inc-info value="true" />
+        <filesonly value="true" />
+    </svndiff>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

@@ -1,0 +1,23 @@
+Тег существует только в версии ОТР
+
+== Действие ==
+Устанавливает реквизиты авторизации для всех команд [[Want. svn|svn]]
+
+== Атрибуты ==
+* user &mdash; имя пользователя
+* password &mdash; пароль
+
+== Пример ==
+<source lang="xml">
+<target name="svn">
+    <svnauth user="svnuser" password="svnpassword" />
+
+    <svnlastrevision>
+        <tags value="https://hawk.pds.otr.ru/repos/urksvn/db01/ФМС/tags" />
+        <fullpath value="true" />
+        <property name="last-revision" />
+    </svnlastrevision>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

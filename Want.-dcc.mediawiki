@@ -1,0 +1,96 @@
+== Действие ==
+Компилирует проект Delphi
+
+== Атрибуты ==
+* basedir 
+* arguments &mdash; см. соответствующий атрибут [[Want. exec]]
+* skiplines &mdash; см. соответствующий атрибут [[Want. exec]]
+* exeoutput &mdash; путь, куда компилируется исполняемый файл
+* dcuoutput &mdash; путь, куда компилируются модули .dcu
+* bploutput &mdash; путь, куда компилируются .bpl
+* dcpoutput &mdash; путь, куда компилируются .dcp
+
+* quiet &mdash; см. соответствующий атрибут [[Want. exec]]
+* make &mdash; если '''true''', устанавливает ключ -M компиляции (перекомпиляция только изменённых файлов проекта)
+* build &mdash; если '''true''', устанавливает ключ -B компиляции (безусловная компиляция всех файлов проекта)
+
+* assertions &mdash; ключ -$C&plusmn; (генерация assertion)
+* booleval &mdash; ключ -$B&plusmn; (полное вычисление логических выражений)
+* optimize &mdash; если '''true''', -$C- -$Q- -$R- -$O+ (выключает assertions, проверку переполнения, проверку диапазонов; включает оптимизацию)
+* optimization &mdash; ключ -$O&plusmn; (оптимизация)
+* iochecks &mdash; ключ -$I&plusmn; (генерация автоматической проверки результата операций ввода-вывода)
+* overflowchecks &mdash; ключ -$Q&plusmn; (проверка переполнения)
+* rangechecks &mdash; ключ -$O&plusmn; (проверка диапазонов)
+* allchecks &mdash; -$C&plusmn; -$Q&plusmn; -$R&plusmn; (включает/выключает проверки: assertions, переполнения, диапазонов)
+* debug &mdash; если '''true''', -$D+ -$L+ -$YD -$C+ -$Q+ -$R+ -$O- -GD (включение отладочной информации, информации о локальных символах, определения, включает assertions, проверку переполнения, диапазонов, выключает оптимизацию)
+* debuginfo &mdash; -$D&plusmn;
+* alldebuginfo &mdash; -$D&plusmn; -$L&plusmn; -$YD/-$Y-
+* localsymbols &mdash; -$L&plusmn;
+* definitioninfo &mdash; -$YD
+* referenceinfo &mdash; -$Y&plusmn;
+* console &mdash; -CC/-CG
+* warnings &mdash; -W&plusmn;
+* hints &mdash; -H&plusmn;
+* usecfg &mdash; использовать уже имеющийся конфигурационный файл проекта
+* hugestrings &mdash; -$H&plusmn;
+* openstrings &mdash; -$P&plusmn;
+* varstringchecks &mdash; -$V&plusmn;
+* typedaddress &mdash; -$T&plusmn;
+* stackframes &mdash; -$W&plusmn;
+* writeableconst &mdash; -$J&plusmn;
+* usedebugdcu &mdash; 
+* minenumsize &mdash; -$Z. Должно быть 1, 2 или 4
+* safedivide &mdash; -$U&plusmn;
+* extendedsyntax &mdash; -$X&plusmn;
+* importeddata &mdash; -$G&plusmn;
+* typeinfo &mdash; -$M&plusmn;
+* align &mdash; -$A&plusmn;
+* alignsize &mdash; устанавливает -$A. Должно быть 1, 2, 4 или 8
+* map &mdash; ('''none''', '''segments''', '''publics''', '''detailed''') = ( , -GS, -GP, -GD)
+* uselibrarypath &mdash; использовать пути библиотек, прописанные в [[Delphi]]
+: Прим. Т.к. пути библиотек в IDE [[Delphi]] сохраняются отдельно для каждого пользователя, необходимо это принимать в расчёт при запуске [[Want]] под каким-либо пользователем.
+: ''В версии ОТР также поддерживаются User overrided переменные окружения''
+* source &mdash; путь к исходным текстам
+
+== Теги ==
+* UnitPath &mdash; пути к компилированным модулям (.dcu)
+* ResourcePath &mdash; пути к включаемым ресурсам
+* IncludePath &mdash; пути к исходным файлам
+* ObjectPath &mdash; пути к объектным файлам
+все эти теги &mdash; наследники '''[[Want. Теги#patternset|patternset]]''',
+но, кроме того, добавляют атрибут
+* path &mdash; список путей через запятую (то же, что и несколько include)
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <dcc basedir="dof2want" source="dof2want.dpr">
+      <exeoutput path="${bin}" />
+      <dcuoutput path="${dcu}" />
+      <!-- optimize  value="true" / -->
+      <build value="true" />
+      <debug value="true" />
+      <console value="true" />
+
+      <hugestrings value="true" />
+
+      <define name="SUPPORTS_WIDESTRING" />
+      <warning name="SYMBOL_PLATFORM" value="off" />
+
+      <define name="USE_TEXT_RUNNER" unless="debug" />
+      <define name="DUNIT_DLL" />
+
+      <unitpath refid="sources" >
+        <include name="${test}/**" />
+        <exclude name="${test}/data" />
+        <exclude name="${test}/data/**" />
+      </unitpath>
+      <includepath refid="sources"   />
+      <resourcepath refid="resources" />
+    </dcc>
+</target>
+
+
+</source>
+
+[[Категория:Want. Теги]]

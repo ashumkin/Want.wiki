@@ -1,0 +1,15 @@
+== Действие ==
+Компилирует ресурсы с помощью утилиты [[brcc32]]
+
+== Атрибуты ==
+* file &mdash; файл описания ресурсов (.rc)
+* output &mdash; выходной файл ресурсов (.res)
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <brcc file="${resource}.rc" output="${resource}.res" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

@@ -1,0 +1,33 @@
+== Действие ==
+Выводит в файл историю изменений
+
+== Атрибуты ==
+* hideoutput &mdash; подавление вывода
+* dest &mdash; ''судя по всему, не используется''
+* dir &mdash; текущая папка для операции
+* destfile &mdash; выходной файл
+* usersfile &mdash; файл со списком соответствий логинов пользователей cvs и их настоящих имён.<br />
+Формат файла:
+: ''<login>''=''<name>''
+* daysinpast &mdash; вычисляет '''start''' путём вычитания указанного количества дней из текущей даты
+* start &mdash; начальная дата
+* end &mdash; конечная дата
+* dateformat &mdash; формат даты. По умолчанию '''yyyy-mm-dd'''
+* timeformat &mdash; формат времени. По умолчанию '''hh:mm'''
+
+== Теги ==
+* user &mdash; соответствие логина и имени пользователя.<br />
+:Имеет атрибуты:
+:* userid &mdash; логин CVS
+:* displayname &mdash; имя
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <cvschangelog dest="cvs_test/Archives" destfile="cvs.log.xml">
+        <user userid="cvs_userid" displayname="Display user name" />
+    </cvschangelog>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

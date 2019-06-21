@@ -1,0 +1,32 @@
+== Действие ==
+Выполняет задачу Want из другого want-скрипта.
+
+== Атрибуты ==
+* dir &mdash; текущий каталог
+* buildfile &mdash; файл WANT-скрипта
+* target &mdash; список задач
+* basedir &mdash; корневая папка
+
+== Теги ==
+(''только для версии ОТР'')
+* property - устанавливает свойство запускаемого скрипта. Аналог '''want.exe /Dname=value'''
+:Атрибуты - см. '''property''' проекта
+* output - устанавливает значения свойств текущего проекта значениями свойств из выполняемого скрипта
+:Атрибуты:
+:* property - имя свойства текущего проекта
+: Прим. свойство должно быть задано ранее
+:* from - имя свойства выполняемого скрипта
+
+== Пример ==
+<source lang="xml">
+<property name="versioninfo" value="versioninfo" />
+<property name="version" value="0.0.1.0" />
+<target name="example">
+    <want dir="." buildfile="want2.xml" target="t1" >
+        <property name="echo" value="${out}" />
+        <output property="echoout" from="out"/>
+    </want>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

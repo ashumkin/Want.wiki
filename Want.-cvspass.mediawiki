@@ -1,0 +1,18 @@
+== Действие ==
+Запись пароля CVS.<br />
+В Windows - в реестре, в ветке HKEY_CURRENT_USER\Software\Cvsnt\cvspass.<br />
+Если такой ветки нет, и на *nix`е запись происходит в файл '''.cvspass''' в каталог $HOME, где HOME &mdash; переменная окружения
+
+== Атрибуты ==
+* cvsroot &mdash; Параметры соединения
+* password &mdash; пароль для данного '''cvsroot'''
+* emptypassword &mdash; пустой пароль
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <cvspass cvsroot=":sspi::username@cvs_server:/cvs_repo" emptypassword="false" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

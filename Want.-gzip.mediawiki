@@ -1,0 +1,16 @@
+== Действие ==
+Создаёт gzip-архив
+
+== Атрибуты ==
+* basedir &mdash; корневая папка
+* src &mdash; архивируемый '''файл'''
+* zipfile &mdash; имя архива. Если имя пустое, то к исходному имени и расширению файла добавляется расширениие .gz
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <gzip basedir="from" src="UDF.sql" zipfile="" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

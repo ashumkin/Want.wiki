@@ -1,0 +1,17 @@
+== Действие ==
+Распаковывает gzip-архив
+
+== Атрибуты ==
+* zipfile,
+* src &mdash; имя архива
+* todir,
+* dest &mdash; папка, в которую распаковывать архив
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <gunzip zipfile="${zipfile}" todir="extracted" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

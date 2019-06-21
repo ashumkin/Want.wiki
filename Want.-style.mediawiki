@@ -1,0 +1,42 @@
+== Действие ==
+Преобразовывает XML по стилю XSL
+
+== Атрибуты ==
+* in &mdash; входной XML
+* out &mdash; выходной файл
+* basedir &mdash; корневая папка
+* destdir &mdash; выходная папка
+* style &mdash; файл стиля ''.xsl''
+* extension &mdash; расширение файлов
+* defaultexcludes &mdash; см. [[Want. delete|атрибуты delete]]
+
+Если не задан '''in''' или '''out''', то обрабатывается набор файлов, и '''destdir''' обязателен, при этом выходные файлы получаются заменой расширения входных файлов на '''extension'''
+
+== Теги ==
+* include,
+* exclude,
+* fileset &mdash; см. [[Want. delete|теги delete]]
+* outputproperty &mdash; свойство.
+:Имеет атрибуты:
+:* name &mdash; имя
+:* value &mdash; значение
+* param &mdash; параметр
+:Имеет атрибуты:
+:* name &mdash; имя
+:* expression &mdash; выражение
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <style in="in.xml" out="out.xml" style="test.xsl">
+        <param name="test" expression="String"/>
+    </style>
+    <style destdir="." extension="html" style="identity.xsl">
+        <fileset dir="${basedir}" >
+            <include name="in*.xml" />
+        </fileset>
+    </style>  
+</target>
+</source>
+
+[[Категория:Want. Теги]]

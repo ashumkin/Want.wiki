@@ -1,0 +1,32 @@
+== Действие ==
+Создаёт zip-архив
+
+== Атрибуты ==
+* basedir &mdash; корневой каталог
+* zipfile &mdash; имя файла
+* compress &mdash; признак сжатия (по умолчанию '''true''')
+* includes &mdash; список через запятую масок включаемых файлов
+* excludes &mdash; список через запятую масок исключаемых файлов
+* preservepath &mdash; признак сохранения путей внутри архива (по умолчанию '''true''')
+
+== Теги ==
+см. [[Want. delete#.D0.A2.D0.B5.D0.B3.D0.B8|теги Want. delete]]
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <zip zipfile="${zipfile}" includes="**/*.pas,**/*.dpr">
+         <exclude name="${dist}/**" />
+         <include name="${bin}/*.exe" />
+         <fileset dir="${basedir}" >
+           <exclude name="private/**" />
+           <exclude name="${lib}/**" /> 
+           <include name="ChangeLog.html" />
+         </fileset>
+         <include name="${test}/data/**" />
+         <include name="${lib}/*.zip" />    <!-- include third party library .zips -->
+    </zip>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

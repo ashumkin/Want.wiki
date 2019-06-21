@@ -1,0 +1,35 @@
+== Действие ==
+Читает/записывает из/в ini-файл
+
+== Атрибуты ==
+* file &mdash; имя ini-файла
+
+== Теги ==
+=== read ===
+Читает из ini-файла
+
+==== Атрибуты ====
+* section &mdash; секция
+* key &mdash; ключ
+* property &mdash; свойство, которому присвоить считанное значение
+* default &mdash; значение по умолчанию, если секция/ключ/значение не заданы
+
+=== write ===
+Записывает в ini-файл
+
+==== Атрибуты ====
+* section &mdash; секция
+* key &mdash; ключ
+* value &mdash; записываемое значение
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <ini file="release.ini" if="want.master" >
+        <write section="releases" key="current" value="${version}" />
+        <write section="releases" key="last_date" value="${date.tag}" />
+    </ini>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

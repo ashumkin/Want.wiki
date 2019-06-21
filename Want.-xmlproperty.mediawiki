@@ -1,0 +1,30 @@
+== Действие ==
+Разбирает XML-файл и заносит значения тегов и их атрибутов в свойства, именуемые по шаблону:
+
+'''''<prefix><имя_узла>[.<имя_узла>[...N]][(<имя_атрибута>)]'''''
+
+или, при '''collapseattributes = True''':
+
+'''''<prefix><имя_узла>[.<имя_узла>[...N]][.<имя_атрибута>]'''''
+
+
+== Атрибуты ==
+* file &mdash; имя XML-файла
+* collapseattributes &mdash; признак того, чтобы атрибуты в шаблоне не выделять скобками, а отмечать, как узлы &mdash; точкой. По умолчанию '''False'''
+* prefix &mdash; префикс имён свойств
+* keeproot &mdash; признак генерации свойств, начиная с корневого узла. По умолчанию '''True'''
+* validate &mdash; ''не используется''
+
+== Пример ==
+<source lang="xml">
+<project name="project_name" basedir="." default="all">
+    <target name="all">
+        <xmlproperty file="want.xml" />
+        <echo message="${project.target.echo(message)}" />
+        <echo message="${project.target(name)}" />
+        <echo message="${project.target.xmlproperty(file)}" />
+    </target>
+</project>
+</source>
+
+[[Категория:Want. Теги]]

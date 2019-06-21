@@ -1,0 +1,31 @@
+Тег существует только в версии ОТР
+
+== Действие ==
+Фиксирует изменения (в том числе отдельных файлов) в SVN, при необходимости добавляя файлы по маске.
+
+== Атрибуты ==
+* quiet,
+* output,
+* failonerror &mdash; см. соответствующие атрибуты [[Want. exec|exec]]
+
+* dest &mdash; папка, для которой производить фиксацию
+
+== Теги ==
+* includefiles &mdash; наследник '''[[Want. Теги#patternset|patternset]]'''
+
+== Пример ==
+<source lang="xml">
+<target name="svn">
+    <svnauth user="svnuser" password="svnpassword" />
+
+    <svncommit>
+        <dest value="Path" />
+        <includefiles>
+            <include name="**/*.pas" />
+            <include name="**/*.dfm" />
+        </includefiles>
+    </svndiff>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

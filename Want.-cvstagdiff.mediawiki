@@ -1,0 +1,32 @@
+== Действие ==
+Выводит в XML информацию об изменившихся/добавленных/удалённых файлах в ревизиях
+
+== Атрибуты ==
+* hideoutput,
+* compression,
+* compressionlevel,
+* cvsroot,
+* cvsrsh,
+* package,
+* quiet,
+* failonerror &mdash; см. соответствующие атрибуты [[Want. cvs|cvs]]
+
+* destfile &mdash; имя файла, в который выводится XML
+* starttag &mdash; начальная ревизия
+* startdate &mdash; дата начальной ревизии
+* endtag &mdash; конечная ревизия
+* enddate &mdash; дата конечной ревизии
+начальные и конечные ревизии могут принимать значение ''MOST RECENT''
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <cvstagdiff>
+        <cvstagdiff destfile="cvs.diff.xml" package="Archives" starttag="1.1"
+          mostrecentmodulename="Archives" endtag="1.2">
+            <cvsroot value=":sspi::username@cvs_server:/cvs_repo" />
+    </cvstagdiff>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

@@ -1,0 +1,26 @@
+== Действие ==
+Генерирует имя файла (не существующего на момент генерации) по шаблону:
+
+'''''<destdir>/<prefix>XXXX<suffix>''''', где 
+
+XXXX &mdash; случайное шестнадцатиричное число
+
+== Атрибуты ==
+* destdir &mdash; имя папки
+* property &mdash; имя свойства, в которое заносить сгенерированное имя файла
+* prefix &mdash; префикс имени файла
+* suffix &mdash; суффикс имени файла. По умолчанию &mdash; '''.tmp'''
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <tempfile property="temp">
+        <destdir value="." />
+        <prefix value="prefix_" />
+        <suffix value=".temp" />
+    </tempfile>
+    <echo message="${temp}"/>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

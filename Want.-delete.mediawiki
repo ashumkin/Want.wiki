@@ -1,0 +1,36 @@
+== Действие ==
+Удаляет файлы/папки
+
+== Атрибуты ==
+* basedir &mdash; корневой каталог
+* file &mdash; маска файлов
+* dir &mdash; каталог, относительно корневого
+* deletereadonly &mdash; удалять файлы с атрибутом '''read only'''
+* defaultexcludes &mdash; использовать (по умолчанию '''true''') исключения по умолчанию:
+: **/CVS/**
+: **/.cvsignore
+: **/*~
+: **/#*#
+: **/%*%
+: **/*.*~*
+: **/*.bak
+: **/dunit.ini
+
+== Теги ==
+* include,
+* exclude &mdash; см. [[:Категория:Want. Теги#patternset|теги patternset]]
+* fileset &mdash; наследник [[:Категория:Want. Теги#patternset|patternset]] + атрибут
+** dir - аналог '''basedir''' для данного множества
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <delete basedir="." defaultexcludes="false">
+        <fileset dir="q">
+            <include name="*.sql" />
+        </fileset>
+    </delete>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

@@ -1,0 +1,28 @@
+== Действие ==
+Записывает информацию в файл (добавляя) в формате:
+ yyyy-mm-dd hh:nn:ss''<2 пробела>''[''&lt;code&gt;'']''&lt;text&gt;''
+<small>Прим. подстрока [''&lt;code&gt;''] выравнивается по правому краю по ширине 12 символов</small>
+
+== Атрибуты ==
+* file &mdash; имя файла
+* format &mdash; формат лога (''не используется''):
+** brief
+** normal
+** detailed
+
+== Теги ==
+=== info ===
+==== Атрибуты ====
+* code &mdash; код (строковое значение)
+* text &mdash; текст
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <log file="task.log">
+        <info code="delete.task" text="completed" />
+    </log>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

@@ -1,0 +1,14 @@
+== Действие ==
+Создаёт папку (с подпапками)
+
+== Атрибуты ==
+* dir  &mdash; имя создаваемой папки
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <mkdir dir="folder1/folder2" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]

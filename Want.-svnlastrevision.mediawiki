@@ -1,0 +1,39 @@
+Тег существует только в версии ОТР
+
+== Действие ==
+Получает из SVN последнюю ревизию из ветки меток
+
+== Атрибуты ==
+* output 
+* quiet
+* failonerror &mdash; см. соответствующие атрибуты [[Want. exec]]
+* fullpath &mdash; признак получения полного пути ревизии. Тип '''boolean'''
+* last &mdash; получить '''last''' предыдущее значение. Тип '''целое'''.
+:* 0 - последнее
+:* 1 - предпоследнее и т. п.
+* repo - путь к ветке проекта
+* tags - путь к ветке меток.
+: Для '''tags''' действуют те же правила, что и для '''tags''' задачи [[Want. svn]]
+
+== Теги ==
+=== property ===
+Свойство, в которое заносится полученное значение
+
+==== Атрибуты ====
+* name &mdash; имя свойства, в которое заносится полученное значение
+* overwrite &mdash; признак перезаписи значения, если свойство с таким именем уже есть
+
+== Пример ==
+<source lang="xml">
+<target name="svn">
+    <svnlastrevision>
+        <repo value="https://hawk.pds.otr.ru/repos/urksvn/db01/ФМС" />
+        <tags value="/tags" />
+        <fullpath value="true" />
+        <last value="2" />
+        <property name="last-revision" />
+    </svnlastrevision>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

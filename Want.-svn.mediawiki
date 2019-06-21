@@ -1,0 +1,33 @@
+{{TOCright}}
+
+== Действие ==
+Работа с SVN
+
+== Атрибуты ==
+* quiet,
+* output,
+* failonerror &mdash; см. соответствующие атрибуты [[Want. exec|exec]]
+
+* command &mdash; команда SVN
+* dest &mdash; целевая папка
+* repo &mdash; путь проекта в SVN
+* trunk &mdash; ветка текущей разработки.
+* tags &mdash; ветка меток
+* branches &mdash; ветки
+Если '''trunk''', '''tags''' или '''branches''' начинаются со слэша ('''/'''), то итоговый путь вычисляется относительно '''repo''', то есть если
+ '''trunk''' = '/trunk', а '''repo''' = &#39;''<nowiki>http://<какой-то-путь></nowiki>''&#39;
+то в итоге
+ '''trunk''' будет равен &#39;''<nowiki>http://<какой-то-путь>/trunk</nowiki>''&#39;
+== Теги ==
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+     <svn>
+         <repo value="repo_path" />
+         <dest value="module_name" />
+     </svn>
+</target>
+</source>
+
+[[Категория:Want. Теги]]

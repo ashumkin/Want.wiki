@@ -1,0 +1,30 @@
+''Тег существует только в версии ОТР''
+
+== Действие ==
+Вычисляет хэш-значение.
+
+== Атрибуты ==
+* text - текст, хэш которого вычислять
+* file - имя файла, хэш которого вычислять
+* property - имя свойства, которому присвоить вычисленное хэш-значение
+* alg,
+* algorythm - алгоритм, по которому вычислять хэш:
+** CRC32 (по умолчанию)
+** MD4
+** MD5
+** SHA-1
+** SHA-256
+** SHA-512
+** Tiger
+* overwrite - то же, что и '''property.overwrite'''
+* uppercase - '''true''' - привести к верхнему регистру
+
+== Пример ==
+<source lang="xml">
+<target name="example">
+    <hash file="want.xml" property="hash" uppercase="true" alg="md5"/>
+    <echo message="${hash}" />
+</target>
+</source>
+
+[[Категория:Want. Теги]]
